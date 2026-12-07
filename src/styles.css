@@ -1,0 +1,52 @@
+:root {
+  --ink: #14232b;
+  --muted: #5c6b73;
+  --paper: #eef2f4;
+  --panel: #ffffff;
+  --line: #cfd8dd;
+  --principal: #1f5f6b;
+  --interest: #d9822b;
+  --error: #b3261e;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+.emi { max-width: 880px; margin: 0 auto; padding: 40px 20px; }
+h1 { font-size: 1.5rem; margin: 0 0 24px; font-weight: 650; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.inputs { padding: 28px; display: grid; gap: 20px; align-content: start; }
+.output { padding: 28px; background: #f7fafb; border-left: 1px solid var(--line); }
+.field label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
+.control { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.control:focus-within { outline: 2px solid var(--principal); outline-offset: 1px; }
+.control.invalid { border-color: var(--error); }
+.control input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; padding: 10px 12px; outline: none; }
+.suffix, .control select { color: var(--muted); padding: 0 12px; }
+.control select { border: 0; background: transparent; font: inherit; height: 100%; padding: 10px 8px; outline: none; }
+.msg { margin: 6px 0 0; font-size: 0.82rem; color: var(--muted); min-height: 1.2em; }
+.msg.error { color: var(--error); }
+.label { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.emi-value { margin: 2px 0 20px; font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.split { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--line); }
+.split .principal, .dot.principal { background: var(--principal); }
+.split .interest, .dot.interest { background: var(--interest); }
+.split span { transition: width 0.25s ease; }
+dl { margin: 20px 0 0; }
+dl div { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
+dl .total { border-bottom: 0; font-weight: 650; }
+dt { color: var(--muted); }
+.total dt { color: var(--ink); }
+dd { margin: 0; font-variant-numeric: tabular-nums; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.empty { color: var(--muted); }
+@media (max-width: 680px) {
+  .grid { grid-template-columns: 1fr; }
+  .output { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (prefers-reduced-motion: reduce) { .split span { transition: none; } }
